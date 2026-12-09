@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Songs by Nik the Lyricist</title>
+<meta name="claude:search" content="An order page for custom songs and brand jingles. Visitors pick an occasion (brand, birthday, anniversary or personal), then a song length from 15 seconds to a full 2–3 minute song, see the price and what's included, and continue to checkout. Deep wine and blush page with a live sound-wave graphic that grows with the chosen length.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, celebratory, like a boutique studio taking your order
+   IDEA: a studio booking ticket: pick the moment, pick the length, see your track take shape
+   PICTURE: a live sound wave whose length grows with the song length chosen
+   COLOUR and TYPE: deep wine ground, blush support, hot pink accent; DM Serif Display + Outfit
+   LAYOUT: hero, step 1 occasion cards, step 2 length cards, sticky summary ticket with checkout */
+:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#1a0714);--ink:light-dark(#2a0b22,#fbe9f0);--soft:light-dark(#6b4560,#d9b6c8);--card:light-dark(#ffffff,#2a0d22);--line:light-dark(#f0d3df,#4a1c3d);--wine:#3b0a2c;--blush:#f6d9e4;--pink:#ff3d8b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--wine);color:#fbe9f0}
+.hero .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.brand{font-weight:600;letter-spacing:.02em;color:var(--blush);margin-bottom:18px}
+.brand b{color:var(--pink)}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{color:#e6c5d5;max-width:46ch;font-size:17px}
+.wave{height:220px;border-radius:22px;background:linear-gradient(160deg,#55123f,#2a0620);position:relative;overflow:hidden}
+.wave svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.wave{height:160px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="brand">Nik the <b>Lyricist</b></div>
+      <h1>A song written just for your moment</h1>
+      <p>Brand jingles, birthday songs, anniversary love songs and personal gifts. Original lyrics by Nik the Lyricist, sung by her featured AI artist Alisha Inari.</p>
+    </div>
+    <div class="wave" aria-hidden="true"><svg id="wave"></svg></div>
+  </div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.step h2{font-size:32px;margin-bottom:6px}
+.step .sub{color:var(--soft);margin:0 0 18px}
+.step+.step{margin-top:44px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opt{display:block;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;min-height:44px;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:#ff8fbb}
+.opt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.opt[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 3px light-dark(#ffd3e4,#5c1440)}
+.opt h3{font-size:22px;margin-bottom:6px}
+.opt p{margin:0;color:var(--soft);font-size:15px}
+.opt .price{display:block;margin-top:10px;font-weight:700;font-size:20px;color:var(--ink);white-space:nowrap}
+.opt .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pink);margin-bottom:4px}
+.hint{color:var(--soft);font-style:italic}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+</style>
+<main class="band">
+  <div class="wrap steps">
+    <div>
+      <section class="step">
+        <h2>1. What's the song for?</h2>
+        <p class="sub">Pick the occasion. Prices update for each one.</p>
+        <div class="grid" id="occ"></div>
+      </section>
+      <section class="step">
+        <h2>2. How long should it be?</h2>
+        <p class="sub" id="lenSub">Choose an occasion first to see your options.</p>
+        <div class="grid" id="len"></div>
+      </section>
+    </div>
+
+<style>
+.ticket{position:sticky;top:20px;background:var(--wine);color:#fbe9f0;border-radius:22px;padding:24px}
+.ticket h3{font-size:24px;margin-bottom:4px}
+.ticket .tsub{color:#e6c5d5;font-size:15px;margin:0 0 14px}
+.ticket .total{font-family:"DM Serif Display",serif;font-size:48px;line-height:1;margin:8px 0 14px}
+.ticket ul{margin:0 0 18px;padding-left:18px;color:#f3d6e3;font-size:15px}
+.ticket li{margin-bottom:6px}
+.go{display:block;width:100%;text-align:center;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:15px 18px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;min-height:48px}
+.go[aria-disabled=true]{background:#6b3a58;color:#d9b6c8;cursor:not-allowed}
+.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fine{font-size:13px;color:#d9b6c8;margin:12px 0 0}
+@media(max-width:900px){.ticket{position:static}}
+</style>
+    <aside class="ticket" aria-live="polite">
+      <h3 id="tTitle">Your song</h3>
+      <p class="tsub" id="tSub">Pick an occasion and a length.</p>
+      <div class="total" id="tPrice">From $200</div>
+      <ul id="tList">
+        <li>Original, clean lyrics written for you</li>
+        <li>Sung by featured AI artist Alisha Inari</li>
+        <li>Delivered as a high-quality MP3</li>
+      </ul>
+      <a class="go" id="go" href="#" aria-disabled="true">Choose your song</a>
+      <p class="fine" id="fine">After checkout you'll fill out a short order form with the names, details and story for your song.</p>
+    </aside>
+  </div>
+</main>
+
+<style>
+.info{background:var(--blush);color:#2a0b22}
+.info .wrap{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.info h3{font-size:24px;margin-bottom:8px}
+.info p{margin:0;color:#5a3550}
+footer{background:var(--wine);color:#d9b6c8;font-size:14px;text-align:center}
+footer a{color:#fff}
+</style>
+<section class="band info">
+  <div class="wrap">
+    <div><h3>How it works</h3><p>Choose your song and check out. Then fill out the order form with names, details and the feeling you want. Nik writes your lyrics and Alisha Inari brings them to life.</p></div>
+    <div><h3>Clean and original</h3><p>Every song is written from scratch for you, with no explicit content or profanity. Nik the Lyricist keeps songwriter credit on all lyrics.</p></div>
+    <div><h3>Changed your mind?</h3><p>Cancel within 24 hours for a refund if your song hasn't been started. After that, you can exchange it for a different song or occasion.</p></div>
+  </div>
+</section>
+<footer class="band">
+  Questions? Email <a href="mailto:collab@nikthelyricist.com">collab@nikthelyricist.com</a> · collab@nikthelyricist.com<br>
+  © Nik the Lyricist · nikthelyricist.com
+</footer>
+
+<script>
+{
+/* ====== PASTE YOUR STRIPE PAYMENT LINKS HERE ====== */
+const B = "https://buy.stripe.com/";
+const LINKS = {
+  brand:       {s15:B+"7sY7sKdHb47x0oXdQPds40c", s30:B+"dRmfZgdHbbzZfjRdQPds40d", s60:B+"eVq00idHbeMb1t13cbds40e", full:B+"14A00ifPj0Vl7RpaEDds40f"},
+  birthday:    {s15:B+"bJebJ032xavV8VtfYXds400", s30:B+"28EeVccD7eMb1t1fYXds401", s60:B+"4gM28qdHb47x0oXh31ds402", full:B+"9B64gycD747x9Zx6onds403"},
+  anniversary: {s15:B+"00w4gycD7bzZ2x58wvds404", s30:B+"dRmbJ05aFavVb3B5kjds405", s60:B+"28E9AS32x47xdbJdQPds406", full:B+"dRm7sK1Yt6fF5Jh143ds407"},
+  personal:    {s15:B+"eVq4gy0UpcE32x5dQPds408", s30:B+"00w3cubz3dI76Nl7srds409", s60:B+"3cIeVcgTn9rR3B97srds40a", full:B+"aFaeVc6eJ5bB6Nl6onds40b"}
+};
+/* ================================================== */
+
+const LENGTHS = [
+  {id:"s15", name:"15 seconds", tag:"Quick hook", bars:14},
+  {id:"s30", name:"30 seconds", tag:"Short & sweet", bars:26},
+  {id:"s60", name:"60 seconds", tag:"Feature cut", bars:42},
+  {id:"full", name:"Full song (2–3 min)", tag:"Complete song", bars:64}
+];
+
+const OCC = {
+  brand:{name:"Brand jingle", blurb:"For your business, product or launch.", extra:"Commercial use for your brand's marketing",
+    price:{s15:295,s30:395,s60:525,full:695},
+    d:{s15:"A catchy sung hook built around your brand name or tagline. Made for Reels and TikTok intros, ad openers and sound logos.",
+       s30:"A short verse into a hook that sticks: your brand, what you offer and your call to action. Fits social ads and promo videos.",
+       s60:"Verse, chorus and outro telling your brand's story. Great for website videos, launch promos and longer ads.",
+       full:"Your brand anthem: verses, chorus and bridge built around your mission and message. For brand films, events and launches."}},
+  birthday:{name:"Birthday", blurb:"Celebrate someone with a song that says their name.", extra:"Their name and personal details in the song",
+    price:{s15:200,s30:245,s60:325,full:425},
+    d:{s15:"A birthday shout-out song with their name in it. Perfect for a video message, story post or party surprise.",
+       s30:"A short verse and a sing-along hook with their name and a few details you share about them.",
+       s60:"Verse, chorus and outro celebrating their name, their personality and the memories you love.",
+       full:"A complete birthday song with verses, chorus and bridge. A keepsake they can replay every year."}},
+  anniversary:{name:"Anniversary", blurb:"Your love story, set to music.", extra:"Your names and your story in the song",
+    price:{s15:230,s30:275,s60:365,full:475},
+    d:{s15:"A love-song snippet with your names. Sweet for a video message or a surprise moment.",
+       s30:"A short love song with a verse and hook built from how you met or what you love about them.",
+       s60:"Verse, chorus and outro that tell your story together, from the beginning to now.",
+       full:"Your full love story song with verses, chorus and bridge. For anniversaries, vow renewals or a special date night."}},
+  personal:{name:"Personal", blurb:"A gift, a thank-you, a tribute or just because.", extra:"Written around the person and message you share",
+    price:{s15:215,s30:260,s60:345,full:450},
+    d:{s15:"A short personal song for anyone: encouragement, thank-you, graduation or just because.",
+       s30:"A short verse and hook with a heartfelt message for someone special in your life.",
+       s60:"Verse, chorus and outro built around the person, the moment and what you want them to feel.",
+       full:"A complete song with verses, chorus and bridge. A one-of-a-kind gift, celebration or tribute."}}
+};
+
+let occ = null, len = null;
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString("en-US");
+
+function renderOcc(){
+  $("occ").innerHTML = Object.entries(OCC).map(([k,o]) => {
+    const lo = Math.min(...Object.values(o.price));
+    return `<button class="opt" type="button" data-o="${k}" aria-pressed="${occ===k}">
+      <h3>${o.name}</h3><p>${o.blurb}</p><span class="price">From ${money(lo)}</span></button>`;
+  }).join("");
+}
+function renderLen(){
+  if(!occ){ $("len").innerHTML = ""; return; }
+  const o = OCC[occ];
+  $("lenSub").textContent = `${o.name} songs. Pick your length.`;
+  $("len").innerHTML = LENGTHS.map(l => `<button class="opt" type="button" data-l="${l.id}" aria-pressed="${len===l.id}">
+      <span class="tag">${l.tag}</span><h3>${l.name}</h3><p>${o.d[l.id]}</p><span class="price">${money(o.price[l.id])}</span></button>`).join("");
+}
+function renderTicket(){
+  const go = $("go");
+  if(!occ){ return; }
+  const o = OCC[occ];
+  $("tTitle").textContent = o.name + (occ==="brand" ? "" : " song");
+  if(!len){
+    $("tSub").textContent = "Now pick a length.";
+    $("tPrice").textContent = "From " + money(Math.min(...Object.values(o.price)));
+    go.textContent = "Choose a length"; go.href = "#"; go.setAttribute("aria-disabled","true");
+    return;
+  }
+  const l = LENGTHS.find(x => x.id===len);
+  $("tSub").textContent = `${l.name} · ${l.tag}`;
+  $("tPrice").textContent = money(o.price[len]);
+  $("tList").innerHTML = [
+    o.d[len], o.extra, "Original, clean lyrics by Nik the Lyricist",
+    "Sung by featured AI artist Alisha Inari", "Delivered as a high-quality MP3",
+    "Optional add-ons at checkout: rush delivery, extra revision, instrumental, stems and more"
+  ].map(t => `<li>${t}</li>`).join("");
+  const url = LINKS[occ][len];
+  if(url){
+    go.href = url; go.removeAttribute("aria-disabled"); go.textContent = "Continue to secure checkout";
+    go.removeAttribute("target");
+  } else {
+    go.href = "mailto:collab@nikthelyricist.com?subject=" + encodeURIComponent(`${o.name} song, ${l.name}`);
+    go.removeAttribute("aria-disabled"); go.textContent = "Request this song";
+  }
+}
+function drawWave(){
+  const s = $("wave"), W = s.clientWidth, H = s.clientHeight;
+  if(!W) return;
+  const bars = len ? LENGTHS.find(x=>x.id===len).bars : (occ ? 20 : 34);
+  const gap = W / 72, bw = gap * 0.55, mid = H/2;
+  const start = (W - bars*gap)/2;
+  let out = "";
+  for(let i=0;i<bars;i++){
+    const t = i/bars, h = (0.25 + 0.75*Math.abs(Math.sin(i*0.55)*Math.cos(i*0.17))) * (H*0.7) * (0.6+0.4*Math.sin(t*Math.PI));
+    out += `<rect x="${(start+i*gap).toFixed(1)}" y="${(mid-h/2).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${(bw/2).toFixed(1)}" fill="${i%5===0?'#ff3d8b':'#f6d9e4'}" opacity="${(0.55+0.45*Math.sin(t*Math.PI)).toFixed(2)}"/>`;
+  }
+  s.innerHTML = out;
+}
+
+$("occ").addEventListener("click", e => {
+  const b = e.target.closest("[data-o]"); if(!b) return;
+  occ = b.dataset.o; renderOcc(); renderLen(); renderTicket(); drawWave();
+});
+$("len").addEventListener("click", e => {
+  const b = e.target.closest("[data-l]"); if(!b) return;
+  len = b.dataset.l; renderLen(); renderTicket(); drawWave();
+});
+$("go").addEventListener("click", e => { if($("go").getAttribute("aria-disabled")==="true") e.preventDefault(); });
+
+renderOcc(); renderLen();
+const waveObs = new ResizeObserver(drawWave); waveObs.observe($("wave"));
+}
+</script>
+</body>
+</html>

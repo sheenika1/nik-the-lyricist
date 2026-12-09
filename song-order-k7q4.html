@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Song Order Form · Nik the Lyricist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#1a0714);--ink:light-dark(#2a0b22,#fbe9f0);--soft:light-dark(#6b4560,#d9b6c8);--card:light-dark(#ffffff,#2a0d22);--line:light-dark(#efd0dd,#4a1c3d);--wine:#3b0a2c;--blush:#f6d9e4;--pink:#ff3d8b;--pinkt:light-dark(#c8105f,#ff7aae)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--pinkt)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--wine);color:#fbe9f0;padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.top .in{max-width:860px;margin:auto}
+.brand{font-weight:600;color:var(--blush)}.brand b{color:var(--pink)}
+.paid{display:inline-block;background:#1f7a4d;color:#fff;font-weight:600;font-size:14px;border-radius:99px;padding:4px 12px;margin:14px 0 10px}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{color:#e6c5d5;margin:10px 0 0;max-width:60ch}
+main{max-width:860px;margin:auto;padding:24px max(5vw,16px) 50px}
+.sum{background:var(--card);border:2px solid var(--pink);border-radius:20px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:start}
+.sum h2{font-size:28px}.sum .pr{font:400 40px/1 "DM Serif Display",serif;white-space:nowrap}
+.sum p{margin:0;color:var(--soft);grid-column:1/-1}
+.sum ul{grid-column:1/-1;margin:6px 0 0;padding-left:20px}
+.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:6px}
+fieldset{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px 18px 8px;margin:22px 0 0}
+legend{font:400 24px "DM Serif Display",serif;padding:0 8px}
+.hint{color:var(--soft);font-size:15px;margin:-2px 0 12px}
+label.f{display:block;font-weight:600;margin:0 0 14px}
+label.f span{display:block;margin-bottom:6px}
+label.f small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.adds{display:grid;gap:8px;margin-bottom:12px}
+.add{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:11px 13px;cursor:pointer}
+.add input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--pink)}
+.add b{display:block}.add em{font-style:normal;font-weight:700;color:var(--pinkt);white-space:nowrap;margin-left:auto}
+.add .t{flex:1}.add .t small{color:var(--soft);display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--pink)}
+.go{display:block;width:100%;margin-top:24px;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:16px;font:700 18px Outfit,sans-serif;cursor:pointer;min-height:52px}
+.note{background:light-dark(#fdeef4,#2f0f26);border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:22px;font-size:15px}
+.done{display:none;text-align:center;padding:40px 10px}
+.done h2{font-size:36px;margin-bottom:10px}
+body.sent .done{display:block}body.sent form,body.sent .sum{display:none}
+.hide{display:none}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+@media(max-width:520px){.sum{grid-template-columns:1fr}.sum .pr{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">Nik the <b>Lyricist</b></div>
+  <div class="paid" id="paid">Payment received · thank you!</div>
+  <h1 id="h1">Let's write your song</h1>
+  <p>This form is how your song gets made. Fill it out with as much detail as you can. The more you share, the more personal your song will be. Nik confirms your order and delivery date within 24 hours.</p>
+</div></header>
+
+<main>
+  <div class="done" id="done">
+    <h2>Your song is in the works</h2>
+    <p>Thank you! Your answers were sent to Nik the Lyricist. You'll get a copy by email, and a confirmation with your delivery date within 24 hours.</p>
+    <p>Questions or photos to send? Email <a href="mailto:collab@nikthelyricist.com">collab@nikthelyricist.com</a> (collab@nikthelyricist.com).</p>
+  </div>
+
+  <section class="sum" id="sum" aria-live="polite"></section>
+
+  <form id="f" action="https://formsubmit.co/collab@nikthelyricist.com" method="POST">
+    <input type="hidden" name="_subject" id="subj" value="New song order">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="next" value="">
+    <input type="hidden" name="_autoresponse" value="Thank you for your song order with Nik the Lyricist! We received your order form and will confirm your order and delivery date within 24 hours. Need to add details or send photos? Just reply to collab@nikthelyricist.com.">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="Song ordered" id="songField">
+    <input type="hidden" name="Song price" id="priceField">
+    <input type="hidden" name="Stripe checkout ID" id="sessField">
+
+    <fieldset id="pickBox" class="hide">
+      <legend>Your song</legend>
+      <p class="hint">Choose the song you paid for.</p>
+      <div class="pick">
+        <label class="f"><span>Occasion</span><select id="selO"></select></label>
+        <label class="f"><span>Length</span><select id="selL"></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>About you</legend>
+      <div class="two">
+        <label class="f"><span>Your full name</span><input type="text" name="Your name" required autocomplete="name"></label>
+        <label class="f"><span>Email for delivery</span><input type="email" name="email" required autocomplete="email"></label>
+        <label class="f"><span>Phone <small>(optional)</small></span><input type="tel" name="Phone" autocomplete="tel"></label>
+        <label class="f"><span>Date you need it by</span><input type="date" name="Needed by" required></label>
+      </div>
+    </fieldset>
+
+    <fieldset id="qs"></fieldset>
+
+    <fieldset>
+      <legend>Sound and style</legend>
+      <div class="two">
+        <label class="f"><span>Music style</span><select name="Music style" required>
+          <option value="">Choose one</option><option>R&amp;B / Soul</option><option>Gospel / Inspirational</option><option>Pop</option><option>Hip-hop (clean)</option><option>Acoustic / Soft</option><option>Country</option><option>Jazz / Classic</option><option>Upbeat &amp; fun</option><option>Not sure — Nik's choice</option></select></label>
+        <label class="f"><span>Mood</span><select name="Mood" required>
+          <option value="">Choose one</option><option>Heartfelt &amp; emotional</option><option>Happy &amp; celebratory</option><option>Romantic</option><option>Funny &amp; playful</option><option>Confident &amp; bold</option><option>Uplifting &amp; encouraging</option></select></label>
+      </div>
+      <label class="f"><span>Songs or artists with the sound you love <small>(optional)</small></span><input type="text" name="Reference songs or artists"></label>
+      <label class="f"><span>Words, names or phrases that must be in the song</span><textarea name="Must include"></textarea></label>
+      <label class="f"><span>How do you say the names? <small>(spell them how they sound)</small></span><input type="text" name="Name pronunciation"></label>
+      <label class="f"><span>Anything to avoid? <small>(optional)</small></span><input type="text" name="Avoid"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Add-ons</legend>
+      <p class="hint">Check any add-ons you added at checkout. Want one you didn't add? Check it anyway and we'll send you a payment link for it.</p>
+      <div class="adds" id="adds"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Last details</legend>
+      <label class="f"><span>Anything else Nik should know?</span><textarea name="Anything else"></textarea></label>
+      <label class="f"><span>How did you hear about us?</span><select name="Heard about us from">
+        <option value="">Choose one</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Friend or family</option><option>Referral partner</option><option>Sites by Nik</option><option>Other</option></select></label>
+      <label class="chk"><input type="checkbox" name="Agreed to terms" value="Yes" required><span>I understand my song is written by Nik the Lyricist and sung by featured AI artist Alisha Inari (AI vocals), lyrics are clean only, and songwriting credit stays with Nik the Lyricist. I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a>.</span></label>
+      <label class="chk"><input type="checkbox" name="Agreed to refund policy" value="Yes" required><span>I understand the refund policy: a full refund only if I cancel within 24 hours and my song hasn't been started. After that, I can exchange it for a different song or occasion.</span></label>
+    </fieldset>
+
+    <div class="note"><b>What's included:</b> original lyrics written for you, 1 free lyric revision before recording, a produced song sung by Alisha Inari, and a high-quality MP3. Sending photos for a lyric video? Email them to collab@nikthelyricist.com after you submit.</div>
+    <button class="go" type="submit">Send my song details</button>
+  </form>
+</main>
+<footer>© Nik the Lyricist · nikthelyricist.com · collab@nikthelyricist.com</footer>
+
+<script>
+{
+const OCC={
+ brand:{n:"Brand Jingle",p:{s15:295,s30:395,s60:525,full:695},extra:"Commercial use for your brand's marketing",
+  q:[["Business or brand name","Brand name",1,"text"],["What do you sell or offer?","What they sell",1,"area"],["Your tagline or slogan (if you have one)","Tagline",0,"text"],["Who is your ideal customer?","Ideal customer",1,"area"],["What should people do after hearing it? (call, visit, follow, book)","Call to action",1,"text"],["Website and social handles","Website and socials",0,"text"],["Where will you use the jingle? (Reels, ads, website, radio, events)","Where it will be used",1,"text"],["3 words that describe your brand","Brand words",1,"text"]]},
+ birthday:{n:"Birthday Song",p:{s15:200,s30:245,s60:325,full:425},extra:"Their name and personal details in the song",
+  q:[["Birthday person's name (and nickname)","Birthday person",1,"text"],["Age they're turning (optional)","Age turning",0,"text"],["Who are they to you?","Relationship",1,"text"],["Describe their personality","Personality",1,"area"],["Favorite things, hobbies or sayings","Favorites",0,"area"],["Memories, inside jokes or wishes to include","Memories and wishes",1,"area"],["Who is the song from?","From",1,"text"]]},
+ anniversary:{n:"Anniversary Song",p:{s15:230,s30:275,s60:365,full:475},extra:"Your names and your story in the song",
+  q:[["Both of your names","Couple names",1,"text"],["How long you've been together or your anniversary date","Together since",1,"text"],["How did you meet?","How they met",1,"area"],["Favorite memories together","Memories",1,"area"],["What do you love most about them?","What they love",1,"area"],["Your song, place or saying as a couple (optional)","Couple's special things",0,"text"]]},
+ personal:{n:"Personal Song",p:{s15:215,s30:260,s60:345,full:450},extra:"Written around the person and message you share",
+  q:[["Who is the song for?","Song is for",1,"text"],["What's the occasion?","Occasion",1,"select",["Gift","Thank you","Graduation","Encouragement","Tribute or memorial","Mother's or Father's Day","Just because","Other"]],["Who are they to you?","Relationship",1,"text"],["The message you want them to hear","Message",1,"area"],["Memories, details or qualities to include","Details",1,"area"],["Who is the song from?","From",1,"text"]]}
+};
+const LEN={s15:["15 seconds","Quick hook: one catchy sung hook"],s30:["30 seconds","Short & sweet: a short verse into a hook"],s60:["60 seconds","Feature cut: verse, chorus and outro"],full:["Full song (2–3 min)","Complete song: verses, chorus and bridge"]};
+const ADD=[["rush","Rush delivery",75,"Delivered within 48–72 hours after this form"],["revision","Extra revision",25,"One more round of changes after recording"],["lyricvideo","Photo lyric video",45,"Your photos with the lyrics on screen (send 10–20 photos)"],["instrumental","Instrumental version",25,"Music-only sing-along version"],["duet","Male vocal or duet",40,"A male AI voice or a second AI voice"],["print","Keepsake lyric print",15,"Frame-ready 8×10 lyric art (PDF)"],["stems","Separate tracks (stems)",75,"Vocal and music files for your editor or DJ"],["release","Release rights",150,"Put your song on Spotify, Apple Music and more; songwriting credit stays with Nik"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=new URLSearchParams(location.search);
+if(P.get("sent")==="1"){document.body.classList.add("sent");$("paid").style.display="none"}
+let o=P.get("o"),l=P.get("l");
+const known=OCC[o]&&LEN[l];
+if(!P.get("s"))$("paid").textContent="Song order form";
+$("sessField").value=P.get("s")||"";
+$("next").value=location.origin+location.pathname+"?sent=1";
+$("adds").innerHTML=ADD.map(([k,n,p,d])=>`<label class="add"><input type="checkbox" name="Add-on: ${esc(n)}" value="Yes ($${p})"><span class="t"><b>${esc(n)}</b><small>${esc(d)}</small></span><em>+$${p}</em></label>`).join("");
+if(!known){
+ $("pickBox").classList.remove("hide");
+ $("selO").innerHTML=Object.entries(OCC).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join("");
+ $("selL").innerHTML=Object.entries(LEN).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");
+ o=o&&OCC[o]?o:"birthday";l=l&&LEN[l]?l:"s30";$("selO").value=o;$("selL").value=l;
+ $("selO").addEventListener("change",e=>{o=e.target.value;draw()});
+ $("selL").addEventListener("change",e=>{l=e.target.value;draw()});
+}
+function field([label,name,req,type,opts]){
+ const r=req?" required":"";
+ let input;
+ if(type==="area")input=`<textarea name="${esc(name)}"${r}></textarea>`;
+ else if(type==="select")input=`<select name="${esc(name)}"${r}><option value="">Choose one</option>${opts.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`;
+ else input=`<input type="text" name="${esc(name)}"${r}>`;
+ return `<label class="f"><span>${esc(label)}${req?"":""}</span>${input}</label>`;
+}
+function draw(){
+ const O=OCC[o],L=LEN[l],price=O.p[l];
+ const title=`${O.n} · ${L[0]}`;
+ $("h1").textContent=`Let's write your ${O.n.toLowerCase()}`;
+ $("sum").innerHTML=`<h2>${esc(title)}</h2><div class="pr">$${price}</div><p>${esc(L[1])}</p><ul><li>${esc(O.extra)}</li><li>Original, clean lyrics by Nik the Lyricist</li><li>Sung by featured AI artist Alisha Inari</li><li>1 free lyric revision before recording</li><li>High-quality MP3</li></ul>`;
+ $("songField").value=title;$("priceField").value="$"+price;
+ $("subj").value=`New song order: ${title}`;
+ const keep={};document.querySelectorAll("#qs [name]").forEach(x=>keep[x.name]=x.value);
+ $("qs").innerHTML=`<legend>${o==="brand"?"About your brand":"About the song"}</legend>`+O.q.map(field).join("");
+ document.querySelectorAll("#qs [name]").forEach(x=>{if(keep[x.name])x.value=keep[x.name]});
+}
+draw();
+}
+</script>
+</body>
+</html>
