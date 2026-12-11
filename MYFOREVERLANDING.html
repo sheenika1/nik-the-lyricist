@@ -348,6 +348,7 @@ footer{padding-bottom:70px}
         </div>
       </div>
       <p class="rush">Wedding sooner than that? Rush delivery is available for +$50 per song.</p>
+      <p class="rush">Want one more song? Add a <b>Bonus Song</b> for +$125 at checkout: about 2 minutes for another moment, like your reception entrance, a toast, or a song for a parent.</p>
       <div class="occasions">
         <p class="occ-title">Not just for weddings</p>
         <p>I also write custom songs for birthdays, anniversaries, vow renewals, proposals, baby showers, memorials, and other special moments. Email <a href="mailto:collab@nikthelyricist.com">collab@nikthelyricist.com</a> to ask about your occasion, or <a href="https://open.spotify.com/artist/5Mm6BCn3xScFK1TTqzTDyF?si=RrGQfl8_QoOC0rnI_peDRA" target="_blank" rel="noopener">listen here</a> to hear my work.</p>
@@ -408,6 +409,7 @@ footer{padding-bottom:70px}
               <div class="choice"><input type="radio" name="rush" id="r-yes" value="Rush delivery (+$50 per song)"><label for="r-yes">Rush delivery<small>+$50 per song</small></label></div>
             </div>
           </div>
+          <div class="field"><label for="bonus">Added a Bonus Song? Tell me what it's for <small style="font-weight:400">(optional)</small></label><input type="text" id="bonus" name="bonus" autocomplete="off" placeholder="e.g. our reception entrance, a song for my mom"></div>
         </div>
 
         <!-- page 2 -->
@@ -596,6 +598,7 @@ function text(){
     "",
     "Song: "+(NAMES[t]||t),
     "Delivery: "+val("rush"),
+    "Bonus song: "+(val("bonus")||"None"),
     "",
     "Bride: "+val("her"),
     "Groom: "+val("him"),
